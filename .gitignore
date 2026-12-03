@@ -4,6 +4,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 
+# What global/build_account.py writes: copies of files in global/, made again when needed
+/output/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

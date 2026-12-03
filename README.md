@@ -12,10 +12,12 @@ global/                       my instructions for every agent, on every project
   rules/                      how to work with me: pacing, one step at a time, stop and
                               ask, ask before editing, no commit reminders, derive don't
                               hardcode, show me the edits, how to ask me questions, SQL style,
-                              write conditions positively
+                              write conditions positively, no PDF screenshots without
+                              approval, ask which memory before saving
   general_instructions/       who I am and how to talk to me, and how I set things up:
                               about me, acronyms, yes-man protocol, plan before building,
-                              personal repos, side sessions are independent
+                              personal repos, side sessions are independent, where things go
+                              (what to save in the repo, my account or a computer)
   local_templates/            templates for one computer or one job, filled in and kept
                               outside this repo (not installed): what I'm working on now
   skills/                     procedures agents load when needed: gitignore-audit (runs
@@ -25,7 +27,11 @@ global/                       my instructions for every agent, on every project
                               presentation or slide deck) and add-reference (whenever I
                               ask to record where a research file came from)
   install.py                  installs all of the above for each agent on this computer
+  build_account.py            builds the text and ZIPs I paste and upload to my Claude
+                              account (into output/, which git ignores)
   HOW_TO_WRITE_A_RULE.md      where a new rule goes, its shape, and how it becomes global
+  ACCOUNT_SETUP.md            what goes in my Claude account, how to update it, and when I
+                              last did
 skeleton/                     the starting point for every new project
 new_project.py                creates a new project from skeleton/, ready to work in
 tests/                        tests for install.py, new_project.py and the permissions
@@ -135,7 +141,8 @@ that agent looks for global instructions, the way `claude_files()` and `codex_fi
 
 ## Testing this repo
 
-After changing `install.py`, `new_project.py` or the skeleton's permissions, run the tests.
+After changing `install.py`, `build_account.py`, `new_project.py`, the skeleton's
+permissions, a skill or `global/ACCOUNT_SETUP.md`, run the tests.
 They only ever write to temporary folders, never to your home folder:
 
 ```bash
@@ -146,5 +153,6 @@ python3 -m venv .venv
 
 They check that the installer writes, backs up and retires the right files; that
 `new_project.py` builds a complete project and refuses names or folders that would break
-it; and that `skeleton/.claude/settings.json` matches the tables in
-`skeleton/AGENT_PERMISSIONS.md`.
+it; that `skeleton/.claude/settings.json` matches the tables in
+`skeleton/AGENT_PERMISSIONS.md`; and that what goes to my Claude account is complete, leaves
+out what's only about Code, and has skill descriptions short enough to upload.

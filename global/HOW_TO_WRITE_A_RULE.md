@@ -5,13 +5,15 @@ permanent. This file is a guide, not a rule: `install.py` doesn't install it.
 
 ## Where it goes
 
+First decide whether it belongs in this repo at all, with
+[general_instructions/where-things-go.md](general_instructions/where-things-go.md). If it's
+general, this is its folder:
+
 | Kind | Folder | Example |
 |---|---|---|
 | How to work with me | `global/rules/` | one step at a time, ask before editing |
 | How to talk to me, or how I set things up | `global/general_instructions/` | acronyms, personal repos |
 | A procedure an agent loads only when needed | `global/skills/<name>/SKILL.md` | gitignore audit |
-| Only for one project | that project's `AGENTS.md` | its folder conventions |
-| Only for one computer or one employer | never this repo: see the README, "Changing my instructions" | a company's required rule |
 
 ## The shape
 

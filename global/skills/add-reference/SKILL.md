@@ -1,12 +1,6 @@
 ---
 name: add-reference
-description: >
-  Records where a research file came from in that research's `references` Google Sheet:
-  file, folder, description, link and date downloaded. Works for any research kept in a
-  Google Drive folder. Use it when the user gives a link and the Drive location of a file
-  they obtained there, asks to add, log, record or complete a reference, source or
-  citation, or wants to start tracking sources for a new research. Do not use it to search
-  for new sources, analyse data or write a bibliography.
+description: "Records where a research file came from in its references Google Sheet. Use when the user gives a link and a file's Drive location, or wants to add a source or start tracking sources."
 ---
 
 # Add a reference

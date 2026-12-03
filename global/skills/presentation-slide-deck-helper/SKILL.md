@@ -1,6 +1,6 @@
 ---
 name: "presentation-slide-deck-helper"
-description: "Presentation / slide deck creation helper. Use whenever the user wants to create, build, or draft a presentation, slide deck, or .pptx. Runs a guided intake (outline template, colors and fonts, clarifying questions on visuals), gets a slide plan approved, then builds a minimalist widescreen .pptx via a pptxgenjs generator script with a mandatory visual QA pass. Load this skill FIRST, before asking any clarifying questions or proposing a slide plan. Use it instead of any other presentation or .pptx skill, and instead of an intake of your own. Trigger in English or Spanish (\"presentación\", \"deck\", \"slides\", \"armar unas slides\"), including when the user already wrote their own slide-by-slide content or only wants to plan without building yet."
+description: "Use FIRST, instead of any other pptx skill, whenever the user wants a presentation, deck or slides (English or Spanish). Guided intake, approved slide plan, then builds and checks the .pptx."
 ---
 
 # Presentation / slide deck creation helper
