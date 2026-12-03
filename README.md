@@ -20,9 +20,10 @@ global/                       my instructions for every agent, on every project
                               outside this repo (not installed): what I'm working on now
   skills/                     procedures agents load when needed: gitignore-audit (runs
                               whenever a .gitignore changes, or when I ask),
-                              check-docs-contradictions (only when I ask) and
+                              check-docs-contradictions (only when I ask),
                               presentation-slide-deck-helper (whenever I ask for a
-                              presentation or slide deck)
+                              presentation or slide deck) and add-reference (whenever I
+                              ask to record where a research file came from)
   install.py                  installs all of the above for each agent on this computer
   HOW_TO_WRITE_A_RULE.md      where a new rule goes, its shape, and how it becomes global
 skeleton/                     the starting point for every new project
