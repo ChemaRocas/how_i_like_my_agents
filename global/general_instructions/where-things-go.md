@@ -20,7 +20,7 @@ are edited. My personal Claude account and each computer's agent folders hold co
    - **Only Code** (code, SQL, repos): it goes to every computer, not to my account.
 
 How a new project is set up (folders, permissions, tests) goes in the repo's `skeleton/`. It
-reaches only projects created afterwards.
+reaches only projects created afterwards; the `catch-up-project` skill brings it to older ones.
 
 **Examples:**
 
@@ -62,6 +62,9 @@ the right file.
 **Before saving anything, ask me where.** This includes memories you would save on your own
 initiative. Suggest one place based on this file, say why, and wait for my yes. If you can't
 tell which place fits, say so and ask.
+
+If you can't edit the repo from this session, give me the text and the file it belongs in,
+and don't save it anywhere else.
 
 ## How each place is updated
 

@@ -18,6 +18,7 @@ to the list only if it's only about Code.
 - `general_instructions/personal-repos.md`
 - `skills/gitignore-audit`
 - `skills/check-docs-contradictions`
+- `skills/catch-up-project`
 
 They reach every computer through `install.py`.
 
@@ -66,6 +67,6 @@ that date, the account is out of date.
 
 | What | Last done |
 |---|---|
-| Instructions | never |
-| `add-reference` | never |
-| `presentation-slide-deck-helper` | never |
+| Instructions | 2026-12-03 |
+| `add-reference` | 2026-12-03 |
+| `presentation-slide-deck-helper` | 2026-12-03 |

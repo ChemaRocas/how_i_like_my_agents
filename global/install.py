@@ -72,6 +72,8 @@ CODEX_LOCAL_HINT = (
 
 # Claude's copies live here, under ~/.claude/, in a folder this script owns.
 CLAUDE_MANAGED_FOLDER = REPO_NAME
+# Inside that folder: backups of skills that no longer exist in this repo.
+RETIRED_SKILLS_FOLDER = "retired-skills"
 # Claude Code can load this folder automatically; nothing of ours may live in it.
 CLAUDE_AUTOLOAD_FOLDER = "rules"
 
@@ -154,15 +156,21 @@ def claude_files_to_retire(sources, home, installing):
     """Existing Claude files that would make Claude and Codex disagree, so must be retired.
 
     - In the managed folder: any .md that isn't one of the files being installed (an
-      instruction renamed or deleted in this repo).
+      instruction renamed or deleted in this repo). Retired skills are skipped: they're
+      already backups, and the next run would retire them a second time.
     - In ~/.claude/rules/: a copy with the same name as one of ours, left by an earlier
       manual setup. Claude Code can load that folder by itself, so it would load twice.
     """
     claude_dir = home / ".claude"
     stale = []
     managed = claude_dir / CLAUDE_MANAGED_FOLDER
+    retired_skills = managed / RETIRED_SKILLS_FOLDER
     if managed.is_dir():
-        stale += [path for path in sorted(managed.rglob("*.md")) if path not in installing]
+        for path in sorted(managed.rglob("*.md")):
+            is_gone_from_repo = path not in installing
+            is_active = retired_skills not in path.parents
+            if is_gone_from_repo and is_active:
+                stale.append(path)
     autoload = claude_dir / CLAUDE_AUTOLOAD_FOLDER
     our_names = {f"{name}.md" for (_, name) in sources}
     if autoload.is_dir():
@@ -254,7 +262,7 @@ def main():
         to_retire["Claude Code"] = [
             (path, backup_path(path)) for path in claude_files_to_retire(sources, home, files)
         ] + skills_to_retire(skills, home / ".claude" / SKILLS_FOLDER,
-                             home / ".claude" / CLAUDE_MANAGED_FOLDER / "retired-skills")
+                             home / ".claude" / CLAUDE_MANAGED_FOLDER / RETIRED_SKILLS_FOLDER)
         files.update(skill_files(skills, home / ".claude" / SKILLS_FOLDER))
         targets["Claude Code"] = files
     if args.only in (None, "codex"):

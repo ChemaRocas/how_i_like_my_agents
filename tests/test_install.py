@@ -139,6 +139,24 @@ def test_a_skill_removed_from_the_repo_is_retired_outside_the_skills_folder(tmp_
     assert len(kept) == 2
 
 
+def results(output):
+    """The first word of every line: "created", "retired"... Not the whole text, because the
+    test folder's path is printed too and can contain the same words."""
+    return [line.split()[0] for line in output.splitlines() if line.strip()]
+
+
+def test_a_retired_skill_is_not_retired_again_on_the_next_run(tmp_path):
+    """Its backup sits inside the folder the installer cleans, and was renamed a second time."""
+    install(tmp_path)
+    old = tmp_path.joinpath(*CLAUDE_SKILLS) / "an-old-skill"
+    old.mkdir()
+    (old / "SKILL.md").write_text("---\nname: an-old-skill\n---\n")
+    (old / ".installed-by-how_i_like_my_agents").write_text("")
+    assert results(install(tmp_path)).count("retired") == 1
+    assert results(install(tmp_path)).count("retired") == 0
+    assert len(list(tmp_path.rglob("an-old-skill.backup-*/SKILL.md"))) == 1
+
+
 def test_a_skill_that_isnt_ours_is_left_alone(tmp_path):
     """No marker means someone else installed it: never touched."""
     theirs = tmp_path.joinpath(*CODEX_SKILLS) / "someone-elses-skill"

@@ -8,7 +8,8 @@ My personal template for working with AI coding agents, meant to move with me fr
 job. It holds:
 
 - `global/`: my instructions for every agent, on every project (`rules/`,
-  `general_instructions/`, `skills/`), and `install.py`, which installs them for each agent.
+  `general_instructions/`, `skills/`), `install.py`, which installs them for each agent, and
+  `build_account.py`, which builds what I paste and upload to my Claude account.
 - `skeleton/` + `new_project.py`: the starting point for every new project.
 - `tests/`: tests for the scripts above.
 
@@ -24,6 +25,13 @@ job. It holds:
   it in that conversation. To try it, use a test folder:
   `python3 global/install.py --home <a temporary folder>` (add `--dry-run` to write
   nothing at all).
+- **Checking what's out of date:** when I ask for it, follow "Checking what's out of date" in
+  [README.md](README.md). That request covers the installer's `--dry-run` on the real home
+  folder, never the real run.
+- **My Claude account is mine to change.** Build the files with `global/build_account.py` and
+  tell me what to paste or upload. Never do it for me. A new rule or skill goes to the account
+  by default: if it's only about Code, add it to the list in
+  [global/ACCOUNT_SETUP.md](global/ACCOUNT_SETUP.md).
 - **Never create a project inside this repo.** Try `new_project.py` with `--dest` pointing
   to a temporary folder (it refuses folders inside the repo anyway).
 - **Placeholders:** the skeleton's code folder is `my_project` (also `my-project` and
@@ -50,8 +58,9 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests
 ```
 
-The tests only write to temporary folders. When you change `install.py`, `new_project.py`,
-or the skeleton's permissions, add or update a test.
+The tests only write to temporary folders. When you change `install.py`, `build_account.py`,
+`new_project.py` or the skeleton's permissions, add or update a test. After changing a skill
+or `global/ACCOUNT_SETUP.md`, run them: they check what goes to my Claude account.
 
 ## When a change is done
 
@@ -61,7 +70,8 @@ reporting a change:
 1. **Tests** pass.
 2. **Docs, as the last step:** `README.md` (what's in the repo, how to use it), this file,
    and the docstring at the top of any script you changed.
-3. **Report** which docs you updated, or why none needed it.
+3. **Report** which docs you updated, or why none needed it, and which copies (computers, my
+   account) are now out of date.
 
 ## Git
 

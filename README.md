@@ -24,8 +24,10 @@ global/                       my instructions for every agent, on every project
                               whenever a .gitignore changes, or when I ask),
                               check-docs-contradictions (only when I ask),
                               presentation-slide-deck-helper (whenever I ask for a
-                              presentation or slide deck) and add-reference (whenever I
-                              ask to record where a research file came from)
+                              presentation or slide deck), add-reference (whenever I ask
+                              to record where a research file came from) and
+                              catch-up-project (when I ask to bring an existing project up
+                              to date with the skeleton)
   install.py                  installs all of the above for each agent on this computer
   build_account.py            builds the text and ZIPs I paste and upload to my Claude
                               account (into output/, which git ignores)
@@ -34,7 +36,8 @@ global/                       my instructions for every agent, on every project
                               last did
 skeleton/                     the starting point for every new project
 new_project.py                creates a new project from skeleton/, ready to work in
-tests/                        tests for install.py, new_project.py and the permissions
+tests/                        tests for install.py, build_account.py, new_project.py, the
+                              permissions and what goes to my account
 AGENTS.md                     notes for an agent working in this repo (CLAUDE.md points here)
 ```
 
@@ -96,6 +99,52 @@ AGENTS.md                     notes for an agent working in this repo (CLAUDE.md
    *"Without reading any files, which of my global instructions did you get? Quote the
    first line of Rule B."* It should list all of them.
 
+## My Claude account
+
+My personal account holds a copy of everything here that isn't only about Code: the
+Instructions, which I paste, and the skills, which I upload. It's done once, not per computer.
+To build what I paste and upload:
+
+```bash
+python3 global/build_account.py
+```
+
+The steps, what's left out and when I last did it are in
+[global/ACCOUNT_SETUP.md](global/ACCOUNT_SETUP.md).
+
+## Who reads what
+
+| Session | What it gets |
+|---|---|
+| Chat and Cowork | My account's Instructions and skills |
+| Claude Code | What `install.py` put on that computer, plus the project's own `AGENTS.md`. In the terminal, also my account's skills |
+| Codex | What `install.py` put on that computer, plus the project's own `AGENTS.md` |
+
+This is from Anthropic's help pages and this repo's installer, as of 2026-12-03. Those pages
+don't say whether Claude Code reads the account's Instructions, so it gets its copy from
+`install.py`. The account setup was tested in a new session on 2026-12-03, and it worked.
+
+To decide where something new should be saved, follow
+[global/general_instructions/where-things-go.md](global/general_instructions/where-things-go.md).
+
+## Checking what's out of date
+
+Ask a session: *"In how_i_like_my_agents, check which copies are out of date."* It should:
+
+1. **This computer:** run `python3 global/install.py --dry-run`, which writes nothing. Any
+   line that says "created", "updated" or "retired" is a difference from this repo.
+2. **My account:** take each date in [global/ACCOUNT_SETUP.md](global/ACCOUNT_SETUP.md) and
+   list what changed in `global/` from that day on, uncommitted changes included:
+   ```bash
+   git log --since=<date> --name-only --oneline -- global/rules global/general_instructions global/skills
+   git status --short global/
+   ```
+   Files on the "Only Code" list don't count.
+3. **Report, then stop.** The real install waits until I ask for it. I do the pasting and
+   uploading myself.
+
+Get the latest version of this repo first, or the check compares against an old one.
+
 ## Starting a new project
 
 ```bash
@@ -113,13 +162,18 @@ creates a project inside this repo. Then:
    `AGENT_PERMISSIONS.md` (it asks first).
 3. If it's a personal repo, set it up as in `personal-repos.md`.
 
+Later improvements to the skeleton don't reach projects that already exist. To bring them in,
+open a session in the project and say *"catch up this project with the skeleton"*: the
+`catch-up-project` skill compares, proposes one change at a time, and waits for my go.
+
 ## Changing my instructions
 
 Edit the files in `global/rules/`, `global/general_instructions/` or `global/skills/`,
 never the installed copies (the installer overwrites those). One instruction per file, one
 folder per skill; a new one is picked up automatically, and one you delete or rename here
 is retired from the agents on the next install (kept as a backup). Then run
-`python3 global/install.py` again and start a new session. To write a new rule, follow
+`python3 global/install.py` again and start a new session. If it isn't only about Code, also
+update [my Claude account](global/ACCOUNT_SETUP.md). To write a new rule, follow
 [global/HOW_TO_WRITE_A_RULE.md](global/HOW_TO_WRITE_A_RULE.md).
 
 Instructions you want on **one computer only** (for example, ones an employer requires)
