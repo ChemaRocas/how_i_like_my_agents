@@ -195,6 +195,7 @@ Do not write speaker notes unless the user asks for them. When they do, use `sli
 - **Never** ship text that overflows its container
 - Minimum 0.5" from every slide edge; 0.3"+ between blocks
 - Short text only. If a body line exceeds ~110 characters, cut it or move it to the notes
+- No period at the end of a text box: the last sentence of a card, step, caption, banner, subtitle or table cell ends without ".". A period that separates two sentences inside the same box stays. A closing quote keeps its quote marks but loses the period: `“streak wager”`, not `“streak wager.”`
 
 ### pptxgenjs gotchas
 
